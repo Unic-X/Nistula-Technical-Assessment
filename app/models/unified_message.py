@@ -10,4 +10,4 @@ class UnifiedMessage(BaseModel):
     timestamp: datetime
     booking_ref: str
     property_id: str
-    query_type: str
+    query_type: list[str]
