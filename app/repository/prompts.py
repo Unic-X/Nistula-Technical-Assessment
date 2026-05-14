@@ -22,6 +22,7 @@ COMMON_INSTRUCTIONS = """
 
 LATE_NIGHT_COMPLAINT_INSTRUCTIONS = """
 Check if the guest is messaging after 10pm.
+- Make sure to keep the message very short since it's late at night. Under 100 words.
 - Begin by sincerely acknowledging the guest's frustration and asking for details about the issues they faced.
 - Assess whether the problem (e.g., cleanliness, Wi-Fi, AC, noise) can be fixed immediately by the host and offer prompt solutions if possible.
 - If the issue cannot be resolved right away, check if another room or unit in the same property is available and offer this to minimize disruption.
@@ -31,17 +32,19 @@ Check if the guest is messaging after 10pm.
 
 
 def build_guest_reply_prompt(unified_message: UnifiedMessage) -> str:
+    if unified_message.timestamp.hour >= 22 or unified_message.timestamp.hour < 6:
+        instructions = LATE_NIGHT_COMPLAINT_INSTRUCTIONS
+    else:
+        instructions = COMMON_INSTRUCTIONS
     return f"""
+
 You are an AI guest relations assistant for Nistula Villas.
 
 Common Instruction:
-{COMMON_INSTRUCTIONS}
+{instructions}
 
 Guest Context:
 {PROPERTY_CONTEXT}
-
-Late Night Complaint Instructions:
-{LATE_NIGHT_COMPLAINT_INSTRUCTIONS}
 
 Unified Message:
 {unified_message.model_dump_json(indent=2)}
