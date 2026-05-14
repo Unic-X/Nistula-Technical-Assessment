@@ -1,13 +1,17 @@
-from app.repository.claude_repo import ClaudeRepository
+from app.repository.groq_repo import GroqRepository
+from app.repository.reply_repository import ReplyRepository
 from app.usecase.process import ProcessMessageUseCase
 from app.delivery.handler.webhook_handler import WebhookHandler
 
 
+def get_reply_repository() -> ReplyRepository:
+    return GroqRepository()
+
 def get_webhook_handler():
-    claude_repository = ClaudeRepository()
+    reply_repository = get_reply_repository()
 
     process_message_usecase = ProcessMessageUseCase(
-        claude_repository
+        reply_repository
     )
 
     return WebhookHandler(process_message_usecase)
